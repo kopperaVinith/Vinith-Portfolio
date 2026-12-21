@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vinith Koppera — Java Full Stack Developer Portfolio" />
+  <title>Vinith Koppera — Java Full Stack Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Cursor Ball & Dot -->
+  <div class="cursor-ball" id="cursorBall" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Smooth Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-mark">VK</div>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- Animated Background Canvas & Aurora Orbs -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Home">
+        <span class="brand-mark" id="brandInitials">VK</span>
+        <span id="brandName">Vinith Koppera</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#faq" class="nav-link">Awards & FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="heroAvailability">Open to full-time Java & Full-Stack roles</span>
+            </div>
+
+            <div class="hero-greeting" id="heroGreeting">Hey, I'm</div>
+            <h1 class="hero-title" id="heroName">Vinith Koppera</h1>
+
+            <div class="hero-role-row">
+              <span>I build as a</span>
+              <span class="role-typed" id="roleTyped">Java Full Stack Developer</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-tagline" id="heroTagline"></p>
+
+            <div class="hero-ctas">
+              <a href="#contact" class="btn btn-hire magnetic">
+                <span class="hire-dot" aria-hidden="true"></span>
+                <span>Hire Me</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-download magnetic" id="openResumeBtn">
+                <svg class="dl-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Resume</span>
+              </button>
+              <a href="#projects" class="btn btn-secondary magnetic">
+                <span>View Projects</span>
+              </a>
+            </div>
+
+            <div class="social-row" id="heroSocialRow"></div>
+          </div>
+
+          <!-- Animated Portrait Frame -->
+          <div class="portrait-stage reveal">
+            <span class="float-chip chip-tl">Java</span>
+            <span class="float-chip chip-tr">React.js</span>
+            <span class="float-chip chip-bl">MySQL</span>
+            <span class="float-chip chip-br">AWS</span>
+
+            <div class="portrait-ring">
+              <div class="portrait-inner">
+                <img
+                  id="profileImg"
+                  class="portrait-img"
+                  src="assets/BG.jpeg"
+                  alt="Vinith Koppera portrait"
+                />
+                <div class="portrait-fallback" id="profileFallback" style="display:none;">
+                  <div class="portrait-fallback-monogram" id="fallbackMonogram">VK</div>
+                  <div style="font-size:0.84rem; color:var(--text-muted); max-width:210px;">
+                    Click <strong>Select Photo</strong> below or copy <code>BG.jpeg</code> into <code>D:\portfolio\assets\</code>
+                  </div>
+                </div>
+                <input type="file" id="photoInput" accept="image/*" hidden />
+                <button type="button" class="portrait-upload-btn" id="uploadPhotoBtn" title="Load your BG.jpeg photo directly into this browser">
+                  Select Photo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Stats Strip -->
+        <div class="stats-strip reveal" id="statsStrip"></div>
+      </div>
+    </section>
+
+    <!-- About & What I Do -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">About Me</span>
+          <h2 class="section-title" id="aboutHeadline"></h2>
+        </div>
+
+        <div class="about-grid about-grid-with-photo reveal">
+          <div class="about-photo-card spotlight">
+            <div class="about-photo-frame">
+              <img
+                id="aboutProfileImg"
+                class="about-photo-img"
+                src="assets/BG.jpeg"
+                alt="Vinith Koppera"
+              />
+              <div class="about-photo-fallback" id="aboutProfileFallback" style="display:none;">
+                <span class="about-photo-monogram">VK</span>
+              </div>
+            </div>
+            <div class="about-photo-caption">
+              <strong>Vinith Koppera</strong>
+              <span>Full Stack Developer • Hyderabad</span>
+            </div>
+          </div>
+          <div class="about-copy" id="aboutParagraphs"></div>
+          <aside class="facts-card spotlight">
+            <div class="facts-list" id="quickFactsList"></div>
+          </aside>
+        </div>
+
+        <div class="pillars-grid reveal" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Java, Full-Stack, Frontend, and QA testing work. Click any card to view the problem, solution, and highlights.
+          </p>
+        </div>
+
+        <!-- Flagship Spotlight -->
+        <article class="flagship-card spotlight reveal" id="flagshipCard"></article>
+
+        <!-- Category Filters -->
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by category"></div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid reveal" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Tech Stack</span>
+          <h2 class="section-title">Skills & Expertise</h2>
+          <p class="section-subtitle">
+            Practical tools and technologies I use to ship reliable web applications end-to-end.
+          </p>
+        </div>
+        <div class="skills-grid reveal" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Journey</span>
+          <h2 class="section-title">Experience & Education</h2>
+          <p class="section-subtitle">
+            Switch between professional internship experience and academic background.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Journey tabs">
+          <button type="button" class="filter-btn active" data-journey="experience">Experience</button>
+          <button type="button" class="filter-btn" data-journey="education">Education</button>
+        </div>
+
+        <div class="timeline reveal" id="journeyTimeline"></div>
+      </div>
+    </section>
+
+    <!-- Certifications, Awards & FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Credentials & Answers</span>
+          <h2 class="section-title">Certifications, Awards & FAQs</h2>
+          <p class="section-subtitle">
+            Training certificates, event leadership recognition, and quick answers for recruiters.
+          </p>
+        </div>
+
+        <div class="testimonials-grid reveal" id="testimonialsGrid"></div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Get In Touch</span>
+          <h2 class="section-title">Let's build something together.</h2>
+          <p class="section-subtitle">
+            Send a message using the form or reach out directly by email.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-card spotlight" id="contactInfoCard"></div>
+
+          <form class="contact-form spotlight" id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cName">Your Name</label>
+                <input type="text" id="cName" placeholder="Recruiter / Hiring Manager" required />
+              </div>
+              <div class="field">
+                <label for="cEmail">Email Address</label>
+                <input type="email" id="cEmail" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject</label>
+              <input type="text" id="cSubject" placeholder="Java Full Stack Role / Project Inquiry" />
+            </div>
+            <div class="field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" placeholder="Tell me briefly about the role, project, or timeline..." required></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+              <button type="submit" class="btn btn-primary magnetic">
+                <span>Send Message</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <span style="font-size:0.8rem; color:var(--text-soft);">Validated client-side form</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footerCopy">© 2026 Vinith Koppera. All rights reserved.</span>
+      <a href="#home" class="btn btn-ghost btn-sm">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="pmCategory">Category</span>
+          <h2 id="pmTitle" style="margin-top:0.5rem;">Project Title</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeProjectModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p id="pmSummary" style="color:var(--text-muted); margin-top:0;"></p>
+      <div class="tags" id="pmTags"></div>
+      <div class="modal-section"><h4>Problem</h4><p id="pmProblem"></p></div>
+      <div class="modal-section"><h4>Solution</h4><p id="pmSolution"></p></div>
+      <div class="modal-section"><h4>Key Highlights</h4><ul id="pmHighlights"></ul></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;" id="pmLinks"></div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div class="overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal">
+      <div class="modal-header no-print">
+        <h2 id="rmTitle">Resume Summary</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="printResumeBtn">Print / Save PDF</button>
+          <button type="button" class="icon-btn" id="closeResumeModal" aria-label="Close resume preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="resumeBody"></div>
+    </div>
+  </div>
+
+  <button type="button" class="scroll-top-fab" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top">
+    <svg class="ring" viewBox="0 0 50 50">
+      <circle id="scrollRingCircle" cx="25" cy="25" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
